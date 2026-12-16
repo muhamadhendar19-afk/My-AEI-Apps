@@ -131,6 +131,21 @@ test.describe('2. Hak akses tiap role (diterapkan di server)', () => {
     ['monitoring', 'audit', 'adminData'].forEach((a) => assert.equal(err(api(accounts.bm.token, a, {})).code, 'FORBIDDEN', a));
   });
 
+  test('TC-55 BM Kramat Jati: daftar, dashboard & laporan hanya KRJ; laporan cabang lain ditolak', () => {
+    const { api, ok, accounts } = bootWorld();
+    const mgd = ok(api(accounts.bm2.token, 'create', { module: 'KOMPLAIN', data: komplain({ kode_cabang: 'MGD', pic_email: 'bm.mgd@example.com' }) }));
+    ok(api(accounts.bm.token, 'create', { module: 'KOMPLAIN', data: komplain() }));
+    assert.equal(ok(api(accounts.bm.token, 'list', { module: 'KOMPLAIN', filter: { cabang: 'MGD' } })).rows.length, 0);
+    assert.equal(ok(api(accounts.bm.token, 'list', { module: 'KOMPLAIN', filter: { q: mgd.no_registrasi } })).rows.length, 0);
+    assert.equal(err(api(accounts.bm.token, 'report', { type: 'KOMPLAIN', cabang: 'MGD', period: 'custom' })).code, 'FORBIDDEN');
+    const rep = ok(api(accounts.bm.token, 'report', { type: 'KOMPLAIN', period: 'custom' }));
+    assert.equal(rep.rows.length, 1);
+    assert.equal(ok(api(accounts.bm.token, 'dashboard', {})).meta.cakupan, 'KRJ');
+    assert.deepEqual(ok(api(accounts.bm.token, 'bootstrap', {})).cabang.map((c) => c.kode), ['KRJ']);
+    // ROM tetap boleh meminta laporan cabang mana pun
+    assert.equal(ok(api(accounts.rom.token, 'report', { type: 'KOMPLAIN', cabang: 'MGD', period: 'custom' })).rows.length, 1);
+  });
+
   test('TC-13 BM hanya bisa mengubah data yang ia buat sendiri', () => {
     const { api, ok, accounts } = bootWorld();
     const byRoo = ok(api(accounts.roo.token, 'create', { module: 'KOMPLAIN', data: komplain() }));

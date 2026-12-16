@@ -110,6 +110,9 @@ function buildReport_(user, p) {
   requirePerm_(user, 'LAPORAN', 'view');
   p = p || {};
   if (REPORT_TYPES_.indexOf(p.type) < 0) throw appError_('VALIDATION', 'Jenis laporan tidak dikenal.');
+  if (p.cabang && !inScope_(user, p.cabang)) {
+    throw appError_('FORBIDDEN', 'Anda tidak berhak melihat laporan cabang ' + String(p.cabang).toUpperCase() + '.');
+  }
   var range = periodRange_(p);
   if (p.type === 'EKSEKUTIF') return executiveReport_(user, range, p);
   var mod = moduleDef_(p.type);
