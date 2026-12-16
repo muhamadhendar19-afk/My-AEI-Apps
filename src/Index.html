@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My AEI</title>
+  <?!= include_('Styles'); ?>
+</head>
+<body>
+  <template id="logo-tpl"><?!= include_('Logo'); ?></template>
+
+  <!-- Halaman login -->
+  <div id="login-page" class="login-page hidden">
+    <header class="topbar">
+      <span></span>
+      <div class="center" data-logo></div>
+      <button class="icon-btn" id="login-menu-btn" aria-label="Menu">&#9776;</button>
+    </header>
+    <div class="login-body">
+      <form class="login-card" id="login-form" autocomplete="on">
+        <h1>Welcome to My AEI</h1>
+        <p class="sub">Portal internal Amani Emas Indonesia</p>
+        <label class="f"><span>Email</span><input class="i" type="email" name="email" autocomplete="username" required></label>
+        <label class="f"><span>Password</span><input class="i" type="password" name="password" autocomplete="current-password" required></label>
+        <div class="err" id="login-error" role="alert"></div>
+        <button class="btn btn-gold" type="submit">Login</button>
+      </form>
+    </div>
+    <footer class="login-footer on-navy">
+      <div data-logo></div>
+      <div>&copy; Amani Emas Indonesia</div>
+    </footer>
+  </div>
+
+  <!-- Aplikasi -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <span></span>
+      <div class="center" data-logo></div>
+      <button class="icon-btn" id="menu-btn" aria-label="Buka menu">&#9776;</button>
+    </header>
+    <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+    <aside class="drawer" id="drawer" aria-label="Menu">
+      <div class="who"><b id="who-name"></b><small id="who-role"></small></div>
+      <nav id="nav"></nav>
+      <div class="foot">My AEI v<span id="app-version"></span></div>
+    </aside>
+    <main id="view"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="loading" class="loading hidden"><div class="spinner" aria-label="Memuat"></div></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <?!= include_('App'); ?>
+</body>
+</html>
