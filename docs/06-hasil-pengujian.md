@@ -3,7 +3,7 @@
 Tanggal uji: 16 Des 2026 · Versi 1.0.0
 
 ## Cara pengujian (penting dibaca)
-- **Pengujian otomatis backend (54 test)** menjalankan kode `src/*.js` **asli** di Node.js terhadap **layanan Google tiruan**
+- **Pengujian otomatis backend (55 test)** menjalankan kode `src/*.js` **asli** di Node.js terhadap **layanan Google tiruan**
   (`test/gas-mock.js`): Spreadsheet, Drive, Cache, Properties, Lock, Trigger, Utilities. Spreadsheet master tiruan dibangun
   dengan 10 tab, header, REF_LIST, SETTINGS, dan MASTER_CABANG **persis** seperti master asli. Tiruan juga meniru konversi
   otomatis Sheets (teks tanggal → tanggal, angka, TRUE/FALSE, awalan apostrof).
@@ -17,14 +17,14 @@ Tanggal uji: 16 Des 2026 · Versi 1.0.0
 | Kelompok | Jumlah | Lulus | Gagal |
 |---|---|---|---|
 | 1. Login & sesi | 9 | 9 | 0 |
-| 2. Hak akses tiap role | 12 | 12 | 0 |
+| 2. Hak akses tiap role | 13 | 13 | 0 |
 | 3. Input data & validasi | 11 | 11 | 0 |
 | 4. Sinkronisasi & monitoring | 8 | 8 | 0 |
 | 5. Laporan & export | 6 | 6 | 0 |
 | 6. Error handling | 4 | 4 | 0 |
 | 7. Backup & restore | 4 | 4 | 0 |
 | UI end-to-end | 6 | 6 | 0 |
-| **Total** | **60** | **60** | **0** |
+| **Total** | **61** | **61** | **0** |
 
 Temuan yang diperbaiki selama pengujian: nilai jam (`01:00`) di SETTINGS terbaca sebagai tanggal 1899 → diperbaiki;
 deteksi tipe tanggal dibuat lebih tahan banting; tabel di HP melebarkan halaman sehingga grafik tertutup → diperbaiki.
@@ -47,9 +47,9 @@ deteksi tipe tanggal dibuat lebih tahan banting; tabel di HP melebarkan halaman 
 | TC-13 | BM hanya bisa mengubah data yang ia buat sendiri | Lulus |
 | TC-14 | ROO melihat & mengelola beberapa cabang tanggung jawabnya saja | Lulus |
 | TC-15 | ROO: export terbatas (CSV/XLSX boleh, PDF & laporan eksekutif ditolak), tidak bisa hapus/approve | Lulus |
-| TC-16 | ROM melihat semua cabang di wilayahnya (Jakarta: KRJ, CGR) dan bukan wilayah lain | Lulus |
+| TC-16 | ROM melihat semua cabang (KRJ, CGR, MGD), tidak dibatasi wilayah | Lulus |
 | TC-17 | ROM & COO bisa approve komplain; keputusan hanya sekali | Lulus |
-| TC-18 | ROM tidak bisa approve komplain di luar wilayahnya | Lulus |
+| TC-18 | ROM bisa approve komplain cabang mana pun; ROO tetap dibatasi cabangnya | Lulus |
 | TC-19 | COO melihat semua cabang, laporan eksekutif, dan audit log; tidak bisa membuka Administrasi | Lulus |
 | TC-20 | hanya Admin yang mengelola akun, konfigurasi, dan backup | Lulus |
 | TC-21 | Dokumen Legal & Buletin: hanya Admin/COO yang menulis; Draft tidak terlihat role lain | Lulus |
@@ -81,7 +81,8 @@ deteksi tipe tanggal dibuat lebih tahan banting; tabel di HP melebarkan halaman 
 | TC-47 | error tak terduga: pesan umum ke user, detail tercatat di riwayat error | Lulus |
 | TC-48 | aksi tidak dikenal & data tidak ditemukan ditangani dengan pesan jelas | Lulus |
 | TC-49 | setup menolak jalan bila struktur master tidak sesuai data mapping | Lulus |
-| TC-50 | akun ROM tanpa wilayah: tidak melihat data apa pun & diberi peringatan | Lulus |
+| TC-55 | BM Kramat Jati: daftar, dashboard & laporan hanya KRJ; laporan cabang lain ditolak | Lulus |
+| TC-50 | akun ROM tanpa wilayah tetap sah & tetap melihat semua cabang, tanpa peringatan | Lulus |
 | TC-51 | backup manual menyalin master & sistem ke folder backup | Lulus |
 | TC-52 | backup terjadwal + retensi: backup otomatis lebih tua dari retensi dipindah ke Trash | Lulus |
 | TC-53 | restore oleh Admin: konfirmasi wajib, backup pra-restore dibuat, data kembali, tercatat di audit | Lulus |
@@ -111,7 +112,7 @@ deteksi tipe tanggal dibuat lebih tahan banting; tabel di HP melebarkan halaman 
 |---|---|---|---|
 | 1 | **Belum di-deploy & diuji di Apps Script asli** | Sesi pengembangan ini tidak punya akses login ke akun Google Apps Script Anda (clasp butuh login pemilik). | Anda menjalankan `01-panduan-instalasi.md` lalu daftar periksa di atas. |
 | 2 | **Logo resmi** belum dipasang (masih wordmark sementara) | File logo belum dilampirkan. | Kirim PNG/SVG logo → ganti `src/Logo.html`. |
-| 3 | **Wilayah & pembagian ROM** belum diisi | Belum ada data dari Anda. ROM tanpa wilayah tidak melihat data (aman, dengan peringatan). | Isi kolom wilayah di Administrasi › Cabang dan di akun ROM. |
+| 3 | ~~Wilayah & pembagian ROM~~ | **Selesai (16-12-2026):** sesuai keputusan Anda, ROM mengakses semua cabang. Kolom `wilayah` kini opsional (informasi saja). | — |
 | 4 | **Akun awal** belum dibuat | Daftar nama–email–role–cabang belum diberikan. | Admin membuat akun lewat menu Administrasi. |
 | 5 | **Service Account** tidak dipakai | Platform Apps Script menjalankan akses sebagai akun pemilik (setara akses server-side; pengguna tetap tanpa akses ke spreadsheet). | Jika wajib Service Account → pindah ke platform server (Node.js/Cloud Run). |
 | 6 | **Login Google Workspace** tidak dipakai | Sesuai keputusan: email terdaftar + password. | – |

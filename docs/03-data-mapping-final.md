@@ -140,7 +140,7 @@ Password awal: Admin membuat akun → user wajib ganti password saat login perta
 |---|---|---|---|---|---|
 | ADMIN | semua | lihat semua | – | ya | penuh |
 | COO | semua | lihat semua | ya | ya | penuh |
-| ROM | cabang di `wilayah`-nya | lihat, ubah | ya (komplain, improvement) | ya | penuh (wilayahnya) |
+| ROM | **semua cabang** (perubahan 16-12-2026; `wilayah` hanya informasi) | lihat, ubah | ya (komplain, improvement) | ya | penuh (semua cabang) |
 | ROO | `kode_cabang` miliknya (bisa >1) | lihat, tambah, ubah | tidak | tidak | terbatas (cabangnya) |
 | BM | 1 cabang | lihat, tambah, ubah miliknya | tidak | tidak | tidak |
 
@@ -149,7 +149,7 @@ Dokumen Legal & Buletin: semua role lihat; tambah/ubah oleh ADMIN & COO (perlu k
 ---
 
 ## 9. Masih terbuka (tidak menghalangi persetujuan mapping, tapi perlu sebelum go-live)
-1. **Wilayah** & pembagian cabang per ROM (kolom `MASTER_CABANG.wilayah` masih kosong).
+1. ~~Wilayah & pembagian cabang per ROM~~: **diputuskan 16-12-2026, ROM mengakses semua cabang**; kolom `wilayah` opsional.
 2. **Platform hosting** – menentukan database aplikasi (bagian 7) dan cara deploy.
 3. **Daftar akun awal** (nama – email – role – cabang) untuk tab USERS.
 4. **Logo** (PNG/SVG).

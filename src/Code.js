@@ -38,8 +38,7 @@ function bootstrap_(user) {
     cabang: cab.map(function (c) { return { kode: c.kode_cabang, nama: c.nama_cabang, status: c.status }; }),
     users: activeUsers_().map(function (u) { return { email: u.email, nama: u.nama }; }),
     idleMinutes: idleMinutes_(), mustChangePassword: mustChangePassword_(user.email), app: { name: APP.NAME, version: APP.VERSION },
-    warnings: user.role === 'ROM' && !user.wilayah ? ['Akun ROM Anda belum punya wilayah – tidak ada cabang yang bisa ditampilkan. Hubungi Admin.'] :
-      (user.role === 'ROM' && scope.length === 0 ? ['Belum ada cabang dengan wilayah "' + user.wilayah + '" di MASTER_CABANG. Hubungi Admin.'] : [])
+    warnings: []
   };
 }
 

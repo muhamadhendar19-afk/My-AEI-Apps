@@ -21,7 +21,7 @@ sebelum/sesudah · Laporan + Laporan Eksekutif · Export XLSX/CSV/PDF · Backup 
 ## Struktur repo
 ```
 src/    kode Apps Script (di-push dengan clasp, rootDir = src)
-test/   layanan Google tiruan + 54 test backend + 6 test UI (Playwright)
+test/   layanan Google tiruan + 55 test backend + 6 test UI (Playwright)
 docs/   dokumentasi & screenshot
 ```
 

@@ -52,8 +52,7 @@ function saveUser_(user, p) {
   codes.forEach(function (c) { if (cab.indexOf(c) < 0) errors.kode_cabang = 'kode ' + c + ' tidak terdaftar'; });
   if (role === 'BM' && codes.length !== 1) errors.kode_cabang = 'BM wajib tepat 1 cabang';
   if (role === 'ROO' && codes.length < 1) errors.kode_cabang = 'ROO wajib minimal 1 cabang';
-  if (role === 'ROM' && !wilayah) errors.wilayah = 'ROM wajib punya wilayah';
-  if ((role === 'COO' || role === 'ADMIN') && codes.length) codes = [];
+  if ((role === 'COO' || role === 'ADMIN' || role === 'ROM') && codes.length) codes = [];
   if (Object.keys(errors).length) failFields_(errors);
 
   var created = false, tempPw = null, result;
