@@ -572,7 +572,7 @@
     var userForm = function (u) {
       simpleForm(u ? 'Ubah Akun ' + u.user_id : 'Tambah Akun', [
         { name: 'nama', label: 'Nama' }, { name: 'email', label: 'Email (dipakai login)', type: 'email' },
-        { name: 'role', label: 'Role', options: roleOpts }, { name: 'wilayah', label: 'Wilayah (wajib untuk ROM)' },
+        { name: 'role', label: 'Role', options: roleOpts }, { name: 'wilayah', label: 'Wilayah (opsional, informasi)' },
         { name: 'kode_cabang', label: 'Kode cabang (BM: 1, ROO: boleh lebih, pisahkan koma)', placeholder: 'mis. KRJ atau KRJ,MGD' },
         { name: 'status', label: 'Status', options: ['Aktif', 'Nonaktif'] }
       ], u || { status: 'Aktif', role: 'BM' }, function (data) {
@@ -594,7 +594,7 @@
     });
     var cabForm = function (c) {
       simpleForm(c ? 'Ubah Cabang ' + c.kode_cabang : 'Tambah Cabang', [
-        { name: 'kode_cabang', label: 'Kode (2–6 huruf)', readonly: !!c }, { name: 'nama_cabang', label: 'Nama cabang' }, { name: 'wilayah', label: 'Wilayah (untuk ROM)' },
+        { name: 'kode_cabang', label: 'Kode (2–6 huruf)', readonly: !!c }, { name: 'nama_cabang', label: 'Nama cabang' }, { name: 'wilayah', label: 'Wilayah (opsional, informasi)' },
         { name: 'alamat', label: 'Alamat' }, { name: 'kota', label: 'Kota' }, { name: 'telepon', label: 'Telepon' },
         { name: 'status', label: 'Status', options: ['Aktif', 'Tutup'] }, { name: 'tanggal_buka', label: 'Tanggal buka', type: 'date' }
       ], c || { status: 'Aktif' }, function (data) {

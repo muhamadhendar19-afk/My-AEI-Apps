@@ -49,13 +49,8 @@ function requirePerm_(user, module, action) {
 
 /** Daftar kode cabang yang boleh diakses user. null = semua cabang. */
 function branchScope_(user) {
-  if (user.role === 'ADMIN' || user.role === 'COO') return null;
-  if (user.role === 'ROM') {
-    if (!user.wilayah) return [];
-    var t = readTable_(masterSs_(), 'MASTER_CABANG');
-    return t.rows.filter(function (c) { return String(c.wilayah).trim() === user.wilayah; })
-      .map(function (c) { return String(c.kode_cabang).toUpperCase(); });
-  }
+  // ROM mengakses semua cabang (keputusan pengguna, 16-12-2026); kolom wilayah hanya informasi.
+  if (user.role === 'ADMIN' || user.role === 'COO' || user.role === 'ROM') return null;
   if (user.role === 'BM') return user.kode_cabang.slice(0, 1);
   return user.kode_cabang.slice();
 }

@@ -191,7 +191,7 @@ function executiveReport_(user, range, p) {
       })
     },
     meta: {
-      jenis: 'EKSEKUTIF', cabang: p.cabang || (scope === null ? 'Semua cabang' : 'Wilayah ' + user.wilayah),
+      jenis: 'EKSEKUTIF', cabang: p.cabang || (scope === null ? 'Semua cabang' : scope.join(', ')),
       periode: (range.from || '…') + ' s/d ' + (range.to || '…'), jumlah: rows.length, diambil_pada: nowStr_(),
       sumber: masterSs_().getUrl() + ' (tab KOMPLAIN, BAK, IMPROVEMENT, MASTER_CABANG)', dibuat_oleh: user.email
     }

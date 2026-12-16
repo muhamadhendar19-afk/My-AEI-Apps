@@ -160,13 +160,13 @@ test.describe('2. Hak akses tiap role (diterapkan di server)', () => {
     assert.equal(err(api(accounts.roo.token, 'approve', { module: 'KOMPLAIN', id: k.no_registrasi, decision: 'Disetujui' })).code, 'FORBIDDEN');
   });
 
-  test('TC-16 ROM melihat semua cabang di wilayahnya (Jakarta: KRJ, CGR) dan bukan wilayah lain', () => {
+  test('TC-16 ROM melihat semua cabang (KRJ, CGR, MGD), tidak dibatasi wilayah', () => {
     const { api, ok, accounts } = bootWorld();
     ok(api(accounts.bm.token, 'create', { module: 'KOMPLAIN', data: komplain() }));
     ok(api(accounts.roo.token, 'create', { module: 'KOMPLAIN', data: komplain({ kode_cabang: 'CGR' }) }));
     ok(api(accounts.bm2.token, 'create', { module: 'KOMPLAIN', data: komplain({ kode_cabang: 'MGD', pic_email: 'bm.mgd@example.com' }) }));
     const rows = ok(api(accounts.rom.token, 'list', { module: 'KOMPLAIN' })).rows.map((r) => r.kode_cabang).sort();
-    assert.deepEqual(rows, ['CGR', 'KRJ']);
+    assert.deepEqual(rows, ['CGR', 'KRJ', 'MGD']);
   });
 
   test('TC-17 ROM & COO bisa approve komplain; keputusan hanya sekali', () => {
@@ -180,10 +180,11 @@ test.describe('2. Hak akses tiap role (diterapkan di server)', () => {
     assert.equal(err(api(accounts.bm.token, 'update', { module: 'KOMPLAIN', id: k.no_registrasi, data: { uraian: 'ubah' } })).code, 'FORBIDDEN');
   });
 
-  test('TC-18 ROM tidak bisa approve komplain di luar wilayahnya', () => {
+  test('TC-18 ROM bisa approve komplain cabang mana pun (termasuk beda wilayah); ROO tetap dibatasi cabangnya', () => {
     const { api, ok, accounts } = bootWorld();
     const k = ok(api(accounts.bm2.token, 'create', { module: 'KOMPLAIN', data: komplain({ kode_cabang: 'MGD', pic_email: 'bm.mgd@example.com' }) }));
-    assert.equal(err(api(accounts.rom.token, 'approve', { module: 'KOMPLAIN', id: k.no_registrasi, decision: 'Disetujui' })).code, 'FORBIDDEN');
+    assert.equal(ok(api(accounts.rom.token, 'approve', { module: 'KOMPLAIN', id: k.no_registrasi, decision: 'Disetujui', note: 'ok' })).approval_status, 'Disetujui');
+    assert.equal(ok(api(accounts.roo.token, 'list', { module: 'KOMPLAIN' })).rows.length, 0);
   });
 
   test('TC-19 COO melihat semua cabang, laporan eksekutif, dan audit log; tidak bisa membuka Administrasi', () => {
@@ -468,7 +469,8 @@ test.describe('5. Laporan & export', () => {
     assert.equal(krj[12], 'Belum'); // alamat/kota KRJ belum diisi
     assert.equal(r.extra.lewat_target.rows.length, 3);
     const rom = env.ok(env.api(env.accounts.rom.token, 'report', { type: 'EKSEKUTIF', period: 'custom' }));
-    assert.deepEqual(rom.rows.map((x) => x[0]).sort(), ['CGR', 'KRJ']);
+    assert.deepEqual(rom.rows.map((x) => x[0]).sort(), r.rows.map((x) => x[0]).sort());
+    assert.equal(rom.meta.cabang, 'Semua cabang');
   });
 
   test('TC-43 export CSV berisi metadata (waktu & sumber) + data, aman dari formula injection', () => {
@@ -542,14 +544,15 @@ test.describe('6. Error handling', () => {
     assert.throws(() => world.ctx.setup(), /Header tab BAK tidak sesuai/);
   });
 
-  test('TC-50 akun ROM tanpa wilayah: tidak melihat data apa pun & diberi peringatan', () => {
+  test('TC-50 akun ROM tanpa wilayah tetap sah & tetap melihat semua cabang, tanpa peringatan', () => {
     const env = bootWorld();
     env.ok(env.api(env.accounts.bm.token, 'create', { module: 'KOMPLAIN', data: komplain() }));
     const u = env.ok(env.api(env.accounts.admin.token, 'adminData', {})).users.find((x) => x.email === 'rom@example.com');
-    assert.ok(err(env.api(env.accounts.admin.token, 'saveUser', { data: Object.assign({}, u, { wilayah: '' }) })).details.fields.wilayah);
-    env.ok(env.api(env.accounts.admin.token, 'saveUser', { data: Object.assign({}, u, { wilayah: 'Banten' }) }));
-    assert.equal(env.ok(env.api(env.accounts.rom.token, 'list', { module: 'KOMPLAIN' })).rows.length, 0);
-    assert.equal(env.ok(env.api(env.accounts.rom.token, 'bootstrap', {})).warnings.length, 1);
+    env.ok(env.api(env.accounts.admin.token, 'saveUser', { data: Object.assign({}, u, { wilayah: '' }) }));
+    assert.equal(env.ok(env.api(env.accounts.rom.token, 'list', { module: 'KOMPLAIN' })).rows.length, 1);
+    const boot = env.ok(env.api(env.accounts.rom.token, 'bootstrap', {}));
+    assert.equal(boot.warnings.length, 0);
+    assert.ok(boot.cabang.length >= 3);
   });
 });
 

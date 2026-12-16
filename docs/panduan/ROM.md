@@ -1,7 +1,6 @@
 # Panduan Pengguna – ROM
 
-**Cakupan:** semua cabang di **wilayah** Anda (kolom `wilayah` di akun Anda = kolom `wilayah` cabang di Master Cabang).
-Jika Dashboard menampilkan peringatan "belum punya wilayah", minta Admin melengkapi wilayah akun/cabang.
+**Cakupan:** **semua cabang** (sama seperti COO). Kolom `wilayah` di akun Anda hanya informasi dan tidak membatasi data.
 
 ## Yang bisa dilakukan
 | Modul | Hak |
@@ -10,7 +9,7 @@ Jika Dashboard menampilkan peringatan "belum punya wilayah", minta Admin melengk
 | Improvement | lihat, tambah, ubah, hapus (soft), **tinjau/setujui/tolak/diterapkan**, export |
 | BAK | lihat, tambah, ubah, hapus (soft), export |
 | Dokumen Legal | lihat, export |
-| Laporan | semua laporan + **Laporan Eksekutif** wilayah, export XLSX/CSV/PDF |
+| Laporan | semua laporan + **Laporan Eksekutif** semua cabang, export XLSX/CSV/PDF |
 | Monitoring Sync | lihat status (tombol aksi hanya Admin) |
 
 ## Approval komplain/klaim
