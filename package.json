@@ -1,0 +1,12 @@
+{
+  "name": "my-aei",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My AEI – portal internal Amani Emas Indonesia (Google Apps Script)",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:ui": "node --test test/ui.e2e.js",
+    "push": "clasp push",
+    "deploy": "clasp deploy"
+  }
+}
